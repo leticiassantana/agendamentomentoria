@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B3A1F" />
+  <title>Compra confirmada — Letícia Santana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:    #1B3A1F;
+      --green-mid:     #2D5A33;
+      --green-bright:  #3D7A45;
+      --green-light:   #5A9E63;
+      --green-pale:    #E8F2E9;
+      --white:         #FFFFFF;
+      --muted:         #8FAD93;
+      --dark:          #0D1F10;
+
+      --space-sm:  clamp(12px, 3vw, 20px);
+      --space-md:  clamp(20px, 4vw, 36px);
+      --space-lg:  clamp(36px, 6vw, 64px);
+      --space-xl:  clamp(52px, 8vw, 96px);
+
+      --text-xs:   clamp(0.7rem,  1.8vw, 0.78rem);
+      --text-sm:   clamp(0.82rem, 2vw,   0.9rem);
+      --text-base: clamp(0.9rem,  2.2vw, 1rem);
+      --text-md:   clamp(1rem,    2.5vw, 1.15rem);
+      --text-lg:   clamp(1.15rem, 3vw,   1.4rem);
+      --text-2xl:  clamp(1.8rem,  5vw,   2.8rem);
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main { flex: 1; }
+
+    /* ── HERO OBRIGADO ── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(60px, 10vw, 100px) clamp(20px, 5vw, 40px);
+      padding-top: max(clamp(60px, 10vw, 100px), env(safe-area-inset-top, 0px) + 60px);
+      overflow: hidden;
+      background: var(--green-deep);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 60% at 50% -10%, rgba(61,122,69,0.75) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 5% 100%, rgba(29,58,31,0.85) 0%, transparent 55%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    /* ── ÍCONE DE CONFIRMAÇÃO ── */
+    .confirm-icon {
+      width: clamp(64px, 12vw, 88px);
+      height: clamp(64px, 12vw, 88px);
+      border-radius: 50%;
+      background: rgba(39,175,96,0.15);
+      border: 2px solid rgba(39,175,96,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      margin: 0 auto var(--space-md);
+      animation: fadeUp 0.5s ease both, pulse 2.5s 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(39,175,96,0.25); }
+      50%       { box-shadow: 0 0 0 14px rgba(39,175,96,0); }
+    }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(39,175,96,0.12);
+      border: 1px solid rgba(39,175,96,0.35);
+      color: #4fd183;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: var(--space-md);
+      animation: fadeUp 0.4s 0.1s ease both;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 8.5vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      max-width: min(760px, 92vw);
+      margin-bottom: var(--space-sm);
+      animation: fadeUp 0.5s 0.15s ease both;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+      display: block;
+    }
+
+    .hero .subtitle {
+      font-size: var(--text-base);
+      font-weight: 400;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      max-width: min(500px, 90vw);
+      margin-bottom: var(--space-lg);
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+
+    /* ── BOTÃO AGENDA ── */
+    .agenda-btn {
+      display: inline-block;
+      background-color: #27AF60;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.88rem, 2.5vw, 1rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: clamp(16px, 3.5vw, 20px) clamp(32px, 7vw, 56px);
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      animation: fadeUp 0.5s 0.25s ease both;
+      margin-bottom: var(--space-sm);
+    }
+
+    .agenda-btn:hover { background-color: #22a056; transform: translateY(-1px); }
+    .agenda-btn:active { transform: translateY(0); }
+
+    .agenda-hint {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+
+    /* ── O QUE VEM AGORA ── */
+    .proximos-passos {
+      background: var(--green-mid);
+      padding: clamp(48px, 8vw, 80px) clamp(20px, 5vw, 40px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .proximos-inner {
+      max-width: min(800px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    h2 {
+      font-size: var(--text-2xl);
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+      hyphens: none;
+    }
+
+    h2 em {
+      font-style: italic;
+      font-weight: 600;
+      text-transform: none;
+      color: var(--green-light);
+      font-family: 'Lora', serif;
+    }
+
+    .passos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: clamp(14px, 3vw, 20px);
+      margin-top: var(--space-md);
+      text-align: left;
+    }
+
+    .passo-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: clamp(12px, 2vw, 16px);
+      padding: clamp(20px, 3.5vw, 28px);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .passo-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-xs);
+      font-weight: 900;
+      color: white;
+      margin-top: 2px;
+    }
+
+    .passo-item h4 {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    .passo-item p {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* ── REFORÇO DE VALOR ── */
+    .valor-wrap {
+      max-width: min(800px, 100%);
+      margin: 0 auto;
+      padding: var(--space-xl) clamp(20px, 5vw, 40px);
+      text-align: center;
+    }
+
+    .valor-wrap p {
+      font-size: var(--text-md);
+      font-weight: 500;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.75);
+      max-width: min(600px, 100%);
+      margin: 0 auto var(--space-md);
+    }
+
+    .valor-wrap p strong { color: var(--white); font-weight: 800; }
+
+    /* ── CTA AGENDA FINAL ── */
+    .cta-agenda {
+      text-align: center;
+      background: var(--green-deep);
+      padding: var(--space-xl) clamp(20px, 5vw, 40px);
+      padding-bottom: max(var(--space-xl), env(safe-area-inset-bottom, 0px) + var(--space-xl));
+      border-top: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    .cta-agenda::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, transparent, rgba(90,158,99,0.55));
+      pointer-events: none;
+    }
+
+    .cta-agenda h2 { font-size: clamp(1.5rem, 4vw, 2.6rem); margin-bottom: var(--space-sm); }
+
+    .cta-btn-wrap { width: 100%; max-width: min(480px, 100%); margin: 0 auto; }
+
+    .cta-btn {
+      display: block;
+      background-color: #27AF60;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: clamp(14px, 3vw, 18px) clamp(20px, 5vw, 36px);
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      line-height: 1.4;
+      width: 100%;
+      text-align: center;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .cta-btn:hover { background-color: #22a056; transform: translateY(-1px); }
+    .cta-btn:active { transform: translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: clamp(28px, 5vw, 44px) clamp(20px, 5vw, 40px);
+      padding-bottom: max(clamp(28px, 5vw, 44px), env(safe-area-inset-bottom, 0px) + 20px);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-logo { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 10px; }
+
+    .footer-logo .spiral {
+      width: clamp(24px, 4vw, 30px);
+      height: clamp(24px, 4vw, 30px);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(12px, 2.5vw, 15px);
+      color: rgba(255,255,255,0.28);
+      flex-shrink: 0;
+    }
+
+    .footer-logo span { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.28); }
+
+    footer p { font-size: var(--text-xs); color: rgba(255,255,255,0.18); margin-bottom: 0; line-height: 1.6; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .passos-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="confirm-icon" aria-hidden="true">✓</div>
+
+    <div class="badge">✦ Compra confirmada</div>
+
+    <h1>
+      Decisão tomada.
+      <em>Agora é hora de agir.</em>
+    </h1>
+
+    <p class="subtitle">
+      Sua vaga na mentoria está garantida. O próximo passo é simples: escolha o melhor horário para a sua primeira sessão.
+    </p>
+
+    <a href="https://calendar.app.google/j1SDC9GrCp2hQZST9" class="agenda-btn" target="_blank" rel="noopener" aria-label="Agendar primeira sessão de mentoria">
+      → Agendar minha primeira sessão
+    </a>
+
+    <p class="agenda-hint">Abre a agenda diretamente. Leva menos de 2 minutos.</p>
+  </div>
+
+  <!-- ── PRÓXIMOS PASSOS ── -->
+  <div class="proximos-passos">
+    <div class="proximos-inner">
+      <span class="section-label">O que acontece agora</span>
+      <h2>Seus próximos <em>passos</em></h2>
+
+      <div class="passos-grid">
+        <div class="passo-item">
+          <div class="passo-num">1</div>
+          <div>
+            <h4>Agende a primeira sessão</h4>
+            <p>Use o botão acima para escolher o horário que funciona melhor para você na minha agenda.</p>
+          </div>
+        </div>
+        <div class="passo-item">
+          <div class="passo-num">2</div>
+          <div>
+            <h4>Confirme o e-mail</h4>
+            <p>Você vai receber um e-mail com os detalhes da sessão e o link para a videochamada.</p>
+          </div>
+        </div>
+        <div class="passo-item">
+          <div class="passo-num">3</div>
+          <div>
+            <h4>Chegue com seu contexto</h4>
+            <p>Pense no seu principal desafio de gestão. Quanto mais concreto você trouxer, mais rica será a sessão.</p>
+          </div>
+        </div>
+        <div class="passo-item">
+          <div class="passo-num">4</div>
+          <div>
+            <h4>Saia com um plano</h4>
+            <p>Cada sessão termina com encaminhamentos claros. Você nunca vai sair de mãos vazias.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REFORÇO DE VALOR ── */
+  <div class="valor-wrap">
+    <span class="section-label">Você tomou a decisão certa</span>
+    <h2>O que está <em>esperando por você</em></h2>
+
+    <p>
+      Você não comprou mais um curso para assistir depois.
+      Você garantiu <strong>4 sessões de atenção exclusiva</strong> para o seu contexto,
+      seus desafios e o seu time.
+    </p>
+    <p>
+      Nas próximas semanas, vamos mergulhar juntas na sua realidade e
+      construir ferramentas práticas que fazem sentido
+      <strong>para a organização que você lidera de verdade.</strong>
+    </p>
+  </div>
+
+  <!-- ── CTA AGENDA FINAL ── -->
+  <div class="cta-agenda">
+    <span class="section-label">Não deixe para depois</span>
+    <h2>
+      Agende agora sua
+      <em>primeira sessão.</em>
+    </h2>
+
+    <p style="max-width:min(420px,90vw); margin: 14px auto var(--space-md); font-size:var(--text-sm); color:rgba(255,255,255,0.4); line-height:1.75;">
+      A agenda abre direto no Google Calendar. Escolha o horário e pronto.
+    </p>
+
+    <div class="cta-btn-wrap">
+      <a
+        href="https://calendar.app.google/j1SDC9GrCp2hQZST9"
+        class="cta-btn"
+        target="_blank"
+        rel="noopener"
+        aria-label="Agendar primeira sessão de mentoria"
+      >
+        → Agendar minha primeira sessão
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    <div class="spiral" aria-hidden="true">◎</div>
+    <span>Letícia Santana</span>
+  </div>
+  <p>Consultora em Gestão e Liderança</p>
+</footer>
+
+</body>
+</html>
